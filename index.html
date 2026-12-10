@@ -809,16 +809,35 @@ function renderOffers(){
 function loadOffers(){
   var q=($("offerSearch").value||"").trim();
   $("offersStatus").textContent="Carico le offerte dai volantini online…";
-  var url="https://www.prezzinvista.it/api/v1/offers?city=Milano&stores="+encodeURIComponent(OFFER_STORES)+"&discounted_only=true&limit=48"+(q?"&query="+encodeURIComponent(q):"");
-  fetch(url).then(function(res){
-    if(!res.ok)throw new Error("http "+res.status);
-    return res.json();
-  }).then(function(data){
-    state.offersOnline=(data.offers||[]).map(function(o){
-      return{name:o.name,store:o.store,price:o.price_eur,was:o.previous_price_eur||null,disc:o.discount_percent||0,size:o.size||"",until:o.valid_until||"",cond:o.conditions||"",url:safeUrl(o.url||o.official_flyer_url||""),img:safeUrl(o.image_url||""),manual:false};
+  /* Prezzi in Vista accetta al massimo 25 offerte per richiesta (oltre risponde
+     errore 400): si chiede la prima pagina e poi le successive, 25 alla volta. */
+  var base="https://www.prezzinvista.it/api/v1/offers?city=Milano&stores="+encodeURIComponent(OFFER_STORES)+"&discounted_only=true&limit=25"+(q?"&query="+encodeURIComponent(q):"");
+  function fetchPage(p){
+    return fetch(base+"&page="+p).then(function(res){
+      if(!res.ok)throw new Error("http "+res.status);
+      return res.json();
     });
-    state.offersTotal=data.total||state.offersOnline.length;
-    state.offersUpdated=data.updated_at||"";
+  }
+  fetchPage(1).then(function(first){
+    var pages=first.pages||1;
+    var want=q?1:Math.min(pages,6);
+    var jobs=[Promise.resolve(first)];
+    for(var p=2;p<=want;p++)jobs.push(fetchPage(p).catch(function(){return null}));
+    return Promise.all(jobs);
+  }).then(function(results){
+    var offers=[],total=0,updated="";
+    results.forEach(function(data){
+      if(!data)return;
+      if(data.total)total=data.total;
+      if(data.updated_at)updated=data.updated_at;
+      (data.offers||[]).forEach(function(o){
+        offers.push({name:o.name,store:o.store,price:o.price_eur,was:o.previous_price_eur||null,disc:o.discount_percent||0,size:o.size||"",until:o.valid_until||"",cond:o.conditions||"",url:safeUrl(o.url||o.official_flyer_url||""),img:safeUrl(o.image_url||""),manual:false});
+      });
+    });
+    if(!offers.length)throw new Error("nessuna offerta");
+    state.offersOnline=offers;
+    state.offersTotal=total||offers.length;
+    state.offersUpdated=updated;
     var when=state.offersUpdated?new Date(state.offersUpdated).toLocaleDateString("it-IT",{day:"numeric",month:"long"})+" alle "+new Date(state.offersUpdated).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"}):"";
     $("offersStatus").textContent=state.offersOnline.length+" offerte caricate dai volantini online ("+state.offersTotal+" in tutto vicino a Milano)"+(when?" · aggiornate il "+when:"")+". Crea un piano nuovo per farle usare dalle ricette.";
     renderOffers();
