@@ -64,6 +64,24 @@ section{margin-top:34px}
 .people button{width:48px;height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer}
 .people button.on{background:var(--green);border-color:var(--green);color:#fff}
 .markets{grid-column:1/-1}
+.prefs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.prefs .card{min-width:0}
+.prefs .card h3{font-size:1.2rem;margin-bottom:6px}
+.prefs .card p.sub{color:var(--muted);font-size:.88rem;margin:0 0 12px}
+.add-row{display:flex;gap:8px}
+.add-row input{flex:1;min-width:0;font:inherit;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.add-row .btn{flex:none;padding:10px 18px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tag{display:inline-flex;align-items:center;gap:8px;background:var(--fit-soft);border:1.5px solid var(--fit);color:var(--ink);border-radius:999px;padding:5px 6px 5px 14px;font-weight:700;font-size:.9rem}
+.tag button{border:0;background:var(--fit);color:#fff;width:26px;height:26px;min-height:26px;border-radius:50%;cursor:pointer;font-size:.8rem;line-height:1;padding:0}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.quick button{background:var(--bg);border:1.5px dashed var(--line);border-radius:999px;padding:6px 12px;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;color:var(--muted);min-height:2.25rem}
+.taste-field{margin-bottom:12px}
+.taste-field label{display:block;font-weight:800;font-size:.85rem;margin-bottom:6px}
+.taste-field input{width:100%;font:inherit;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.home-item .info b{text-decoration:line-through;opacity:.6}
+.home-item .info span{font-size:.83rem;color:var(--muted)}
+@media (max-width:760px){.prefs{grid-template-columns:minmax(0,1fr)}}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer;font-size:.95rem;min-height:2.75rem}
 .chip input{width:20px;height:20px;accent-color:var(--green);flex:none}
@@ -147,9 +165,9 @@ footer{margin-top:40px;color:var(--muted);font-size:.88rem;text-align:center}
   <header class="hero">
     <div>
       <h1>La spesa della settimana, <em>senza pensieri.</em></h1>
-      <p class="lead">Imposta budget, persone e se vuoi mangiare Fit o Normale: ti creo 7 colazioni, 7 pranzi e 7 cene dalle 68 ricette e la lista della spesa divisa per supermercato. Ognuno fa il suo piano sul suo telefono, senza vedere quello degli altri.</p>
+      <p class="lead">Imposta budget, persone e se vuoi mangiare Fit o Normale: ti creo 7 colazioni, 7 pranzi e 7 cene dalle 92 ricette e la lista della spesa divisa per supermercato. Segna cosa hai già in casa e non te lo faccio ricomprare; dimmi cosa ti piace e cosa no e le ricette si adattano. Ognuno fa il suo piano sul suo telefono, senza vedere quello degli altri.</p>
       <div class="hero-stats">
-        <div class="stat"><b>68</b><span>ricette</span></div>
+        <div class="stat"><b>92</b><span>ricette</span></div>
         <div class="stat"><b>21</b><span>pasti a settimana</span></div>
         <div class="stat"><b>€50</b><span>budget di partenza</span></div>
       </div>
@@ -206,6 +224,42 @@ footer{margin-top:40px;color:var(--muted);font-size:.88rem;text-align:center}
     </div>
   </section>
 
+  <section aria-labelledby="h-prefs">
+    <div class="sec-head"><h2 id="h-prefs">Dispensa e gusti</h2><p>Due minuti qui e il piano diventa davvero il tuo.</p></div>
+    <div class="prefs">
+      <div class="card">
+        <h3>Cosa hai già in casa</h3>
+        <p class="sub">Vale solo per questa settimana, lo imposti di volta in volta. Gli ingredienti che segni qui spariscono dalla lista della spesa, così non li ricompri per sbaglio.</p>
+        <div class="add-row">
+          <input type="text" id="pantryInput" placeholder="Es. pasta, olio, uova…" aria-label="Scrivi cosa hai già in casa" />
+          <button type="button" class="btn btn-green" id="pantryAdd">Aggiungi</button>
+        </div>
+        <div class="tags" id="pantryTags"></div>
+        <p class="hint" style="margin:14px 0 0">Le basi che di solito ci sono già (tocca per aggiungerle):</p>
+        <div class="quick" id="pantryQuick"></div>
+        <div class="cta-row" style="margin-top:14px">
+          <button type="button" class="btn btn-ghost" id="pantryClear">Svuota per la prossima settimana</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Cosa ti piace e cosa no</h3>
+        <p class="sub">Scrivi ingredienti o piatti separati da una virgola. Quello che non ti piace resta fuori dal piano; quello che ti piace esce più spesso, così le settimane non si ripetono mai uguali.</p>
+        <div class="taste-field">
+          <label for="likesInput">Mi piace</label>
+          <input type="text" id="likesInput" placeholder="Es. pollo, salmone, pasta" />
+        </div>
+        <div class="taste-field">
+          <label for="dislikesInput">Non mi piace</label>
+          <input type="text" id="dislikesInput" placeholder="Es. funghi, tonno, fegato" />
+        </div>
+        <div class="cta-row" style="margin-top:4px">
+          <button type="button" class="btn btn-main" id="tasteApply">Applica e ricrea il piano</button>
+        </div>
+        <p class="hint" id="tasteMsg" role="status" style="color:var(--green);font-weight:700;min-height:1.2em;margin:8px 0 0"></p>
+      </div>
+    </div>
+  </section>
+
   <section aria-labelledby="h-plan">
     <div class="sec-head"><h2 id="h-plan">Il tuo piano settimanale</h2><p>Tocca una ricetta per ingredienti e preparazione. “Cambia” sostituisce un piatto.</p></div>
     <div class="summary" id="summary"></div>
@@ -213,7 +267,7 @@ footer{margin-top:40px;color:var(--muted);font-size:.88rem;text-align:center}
   </section>
 
   <section aria-labelledby="h-shop">
-    <div class="sec-head"><h2 id="h-shop">Lista della spesa</h2><p>Divisa per supermercato. Puoi correggere i prezzi a mano e spuntare mentre fai la spesa.</p></div>
+    <div class="sec-head"><h2 id="h-shop">Lista della spesa</h2><p>Divisa per supermercato. Puoi correggere i prezzi a mano e spuntare mentre fai la spesa. Gli ingredienti che hai già in casa non compaiono: li trovi in fondo, già tolti.</p></div>
     <div class="card">
       <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
         <p style="margin:0;font-weight:800" id="shopProgressText">0 di 0 presi</p>
@@ -229,7 +283,7 @@ footer{margin-top:40px;color:var(--muted);font-size:.88rem;text-align:center}
   </section>
 
   <section aria-labelledby="h-lib">
-    <div class="sec-head"><h2 id="h-lib">Tutte le 68 ricette</h2><p>Cercale, filtrale e aprine una per vedere ingredienti, passaggi e aggiungere la tua foto del piatto.</p></div>
+    <div class="sec-head"><h2 id="h-lib">Tutte le 92 ricette</h2><p>Cercale, filtrale e aprine una per vedere ingredienti, passaggi e aggiungere la tua foto del piatto.</p></div>
     <div class="filters">
       <input type="search" id="searchBox" placeholder="Cerca una ricetta… es. pollo, pasta, yogurt" aria-label="Cerca una ricetta" />
       <div class="seg" role="group" aria-label="Filtra per pasto" id="mealSeg">
@@ -257,11 +311,11 @@ footer{margin-top:40px;color:var(--muted);font-size:.88rem;text-align:center}
 
 <script>
 "use strict";
-/* ============ LE 68 RICETTE ============
+/* ============ LE 92 RICETTE ============
    ing: "Nome quantità|prezzo stimato per persona|categoria" separati da ;
    categorie: v frutta/verdura · c carne · p pesce · l latticini/uova · d dispensa · b pane */
 var R=[
-/* --- COLAZIONI (16) --- */
+/* --- COLAZIONI (24) --- */
 {n:"Yogurt greco con miele e noci",m:"colazione",t:"fit",kcal:280,min:5,cost:1.30,ing:"Yogurt greco 150 g|0.75|l;Miele 1 cucchiaio|0.20|d;Noci 20 g|0.35|d",steps:"Metti lo yogurt greco in una ciotola.|Versa il miele a filo sopra lo yogurt.|Spezzetta le noci con le mani, aggiungile e servi subito."},
 {n:"Porridge di avena e banana",m:"colazione",t:"fit",kcal:320,min:10,cost:1.00,ing:"Fiocchi d'avena 50 g|0.25|d;Latte 200 ml|0.25|l;Banana 1|0.30|v;Cannella 1 pizzico|0.05|d;Miele 1 cucchiaino|0.15|d",steps:"Metti avena e latte in un pentolino e porta a bollore mescolando.|Cuoci 4-5 minuti finché si addensa.|Versa in ciotola, aggiungi la banana a rondelle, cannella e miele."},
 {n:"Pancake classici con sciroppo d'acero",m:"colazione",t:"normale",kcal:480,min:20,cost:1.40,ing:"Farina 80 g|0.15|d;Uovo 1|0.25|l;Latte 100 ml|0.15|l;Zucchero 1 cucchiaio|0.05|d;Lievito per dolci 1 cucchiaino|0.10|d;Sciroppo d'acero 2 cucchiai|0.60|d;Burro 10 g|0.10|l",steps:"Mescola farina, zucchero e lievito, poi unisci uovo e latte fino a una pastella liscia.|Scalda una padella antiaderente con poco burro e versa un mestolino di pastella.|Cuoci 2 minuti per lato e servi impilati con lo sciroppo d'acero."},
@@ -278,7 +332,15 @@ var R=[
 {n:"Overnight oats ai frutti di bosco",m:"colazione",t:"fit",kcal:300,min:8,cost:1.30,ing:"Fiocchi d'avena 50 g|0.25|d;Yogurt bianco 125 g|0.45|l;Latte 80 ml|0.10|l;Frutti di bosco 60 g|0.55|v;Miele 1 cucchiaino|0.15|d",steps:"La sera prima mescola avena, yogurt, latte e miele in un barattolo.|Chiudi e metti in frigo per la notte.|Al mattino aggiungi i frutti di bosco e mangia freddo."},
 {n:"Frittata dolce alle mele",m:"colazione",t:"normale",kcal:380,min:15,cost:1.10,ing:"Uova 2|0.50|l;Mela 1|0.40|v;Farina 2 cucchiai|0.05|d;Zucchero 1 cucchiaio|0.05|d;Burro 10 g|0.10|l;Cannella q.b.|0.05|d",steps:"Taglia la mela a fettine sottili e rosolala nel burro con zucchero e cannella per 4 minuti.|Sbatti uova e farina e versa sulle mele.|Copri e cuoci a fuoco basso 6-7 minuti, finché è rappresa. Servi tiepida."},
 {n:"Granola fatta in casa con yogurt",m:"colazione",t:"fit",kcal:340,min:25,cost:1.40,ing:"Fiocchi d'avena 60 g|0.30|d;Noci e mandorle 20 g|0.40|d;Miele 1 cucchiaio|0.20|d;Yogurt greco 150 g|0.75|l;Olio di semi 1 cucchiaino|0.05|d",steps:"Mescola avena, frutta secca tritata, miele e olio e stendi su una teglia.|Cuoci in forno a 170°C per 15-18 minuti, girando a metà, finché è dorata e croccante.|Lascia raffreddare e servi sullo yogurt greco."},
-/* --- PRANZI (26) --- */
+{n:"Frullato di fragole e yogurt",m:"colazione",t:"fit",kcal:240,min:5,cost:1.40,ing:"Fragole 100 g|0.60|v;Yogurt bianco 150 g|0.50|l;Latte 100 ml|0.15|l;Miele 1 cucchiaino|0.15|d",steps:"Lava le fragole e togli il picciolo.|Frulla fragole, yogurt, latte e miele per 1 minuto.|Versa in un bicchiere alto e bevi subito, ben freddo."},
+{n:"Crêpes con marmellata",m:"colazione",t:"normale",kcal:430,min:20,cost:0.90,ing:"Farina 60 g|0.10|d;Uovo 1|0.25|l;Latte 120 ml|0.15|l;Burro 10 g|0.10|l;Marmellata 2 cucchiai|0.25|d;Zucchero a velo 1 cucchiaino|0.05|d",steps:"Sbatti farina, uovo e latte fino a una pastella fluida e lasciala riposare 10 minuti.|Ungi una padella calda con poco burro e versa un mestolino di pastella, ruotando per coprire il fondo.|Cuoci 1 minuto per lato, farcisci con la marmellata, piega e spolvera di zucchero a velo."},
+{n:"Uova alla coque con pane tostato",m:"colazione",t:"fit",kcal:300,min:10,cost:0.85,ing:"Uova 2|0.50|l;Pane integrale 2 fette|0.30|b;Burro 5 g|0.05|l",steps:"Metti le uova in acqua bollente e cuocile esattamente 6 minuti.|Tosta il pane e taglialo a bastoncini.|Metti le uova nel portauovo, apri la calotta e intingi i bastoncini di pane con un pizzico di sale."},
+{n:"Plumcake allo yogurt con caffè",m:"colazione",t:"normale",kcal:390,min:5,cost:0.85,ing:"Plumcake allo yogurt 1 fetta|0.50|b;Caffè 1 tazzina|0.20|d;Latte 100 ml|0.15|l",steps:"Taglia una fetta generosa di plumcake.|Scalda il latte e prepara il caffè.|Servi il plumcake con il caffellatte caldo."},
+{n:"Budino di chia al mango",m:"colazione",t:"fit",kcal:270,min:10,cost:1.90,ing:"Semi di chia 3 cucchiai|0.55|d;Latte di cocco 120 ml|0.50|d;Mango 1/2|0.70|v;Miele 1 cucchiaino|0.15|d",steps:"La sera prima mescola i semi di chia con il latte di cocco e il miele.|Copri e lascia in frigo almeno 4 ore.|Al mattino completa con il mango a cubetti e servi freddo."},
+{n:"Waffle con yogurt e mirtilli",m:"colazione",t:"normale",kcal:440,min:20,cost:1.45,ing:"Farina 70 g|0.12|d;Uovo 1|0.25|l;Latte 80 ml|0.10|l;Zucchero 1 cucchiaio|0.05|d;Lievito per dolci 1 cucchiaino|0.10|d;Yogurt greco 80 g|0.40|l;Mirtilli 40 g|0.45|v",steps:"Mescola farina, zucchero e lievito, poi unisci uovo e latte fino a una pastella densa.|Versa la pastella nella piastra per waffle ben calda e cuoci 4-5 minuti, finché è dorata (in alternativa, pancake spessi in padella).|Servi con yogurt greco e mirtilli sopra."},
+{n:"Insalata di frutta con yogurt e menta",m:"colazione",t:"fit",kcal:220,min:10,cost:1.65,ing:"Mela 1/2|0.25|v;Banana 1/2|0.20|v;Fragole 4|0.40|v;Kiwi 1|0.35|v;Yogurt bianco 100 g|0.35|l;Menta 3 foglie|0.10|v",steps:"Taglia tutta la frutta a pezzetti e mettila in una ciotola.|Aggiungi lo yogurt e mescola piano.|Profuma con le foglie di menta e servi subito."},
+{n:"Omelette alle erbe con pane tostato",m:"colazione",t:"fit",kcal:330,min:12,cost:1.25,ing:"Uova 2|0.50|l;Erbe miste q.b.|0.20|v;Parmigiano 10 g|0.30|l;Pane integrale 1 fetta|0.15|b;Olio extravergine 1 cucchiaino|0.10|d",steps:"Sbatti le uova con le erbe tritate, il parmigiano, sale e pepe.|Scalda l'olio in padella, versa le uova e cuoci a fuoco basso finché l'omelette è rappresa ma morbida.|Piegala a metà e servila con il pane tostato."},
+/* --- PRANZI (34) --- */
 {n:"Pasta pomodoro e basilico",m:"pranzo",t:"normale",kcal:520,min:20,cost:1.60,ing:"Pasta 100 g|0.35|d;Passata di pomodoro 150 g|0.45|d;Basilico 4 foglie|0.20|v;Aglio 1 spicchio|0.05|v;Olio extravergine 1 cucchiaio|0.15|d;Parmigiano 10 g|0.30|l",steps:"Rosola l'aglio nell'olio, aggiungi la passata, sala e cuoci 12 minuti.|Cuoci la pasta in acqua salata e scolala al dente.|Saltala nel sugo con basilico fresco e parmigiano."},
 {n:"Insalata di pollo grigliato",m:"pranzo",t:"fit",kcal:420,min:20,cost:2.80,ing:"Petto di pollo 150 g|1.50|c;Insalata mista 80 g|0.60|v;Pomodorini 6|0.50|v;Cetriolo 1/2|0.30|v;Olio extravergine 1 cucchiaio|0.15|d;Limone 1/2|0.15|v",steps:"Griglia il petto di pollo 5-6 minuti per lato con sale e pepe, poi lascialo riposare e taglialo a strisce.|Lava e taglia insalata, pomodorini e cetriolo in una ciotola grande.|Metti sopra il pollo e condisci con olio, limone e sale."},
 {n:"Risotto ai funghi",m:"pranzo",t:"normale",kcal:580,min:35,cost:2.60,ing:"Riso Carnaroli 90 g|0.45|d;Funghi misti 150 g|1.10|v;Cipolla 1/2|0.15|v;Brodo vegetale 500 ml|0.30|d;Parmigiano 20 g|0.55|l;Burro 15 g|0.15|l;Prezzemolo q.b.|0.10|v",steps:"Rosola cipolla e funghi in padella finché i funghi sono dorati.|Aggiungi il riso, tostalo 1 minuto e cuoci aggiungendo brodo caldo poco alla volta per 18 minuti.|Spegni, manteca con burro e parmigiano e servi con prezzemolo."},
@@ -305,7 +367,15 @@ var R=[
 {n:"Minestrone di verdure",m:"pranzo",t:"fit",kcal:350,min:40,cost:1.50,ing:"Verdure miste per minestrone 250 g|0.90|v;Patata 1|0.30|v;Fagioli precotti 80 g|0.35|d;Olio extravergine 1 cucchiaio|0.15|d;Parmigiano 10 g|0.30|l;Crostini 20 g|0.25|b",steps:"Metti le verdure a pezzi e la patata a cubetti in una pentola con 700 ml di acqua.|Cuoci 30 minuti, aggiungi i fagioli negli ultimi 10 minuti.|Servi con crostini, parmigiano e un filo d'olio."},
 {n:"Focaccia con prosciutto e stracchino",m:"pranzo",t:"normale",kcal:640,min:10,cost:3.10,ing:"Focaccia 120 g|0.90|b;Prosciutto cotto 60 g|1.10|c;Stracchino 60 g|0.95|l;Rucola 20 g|0.25|v",steps:"Scalda la focaccia in forno a 180°C per 5 minuti.|Tagliala a metà e spalma lo stracchino.|Farcisci con prosciutto cotto e rucola e servi subito."},
 {n:"Orzo perlato con zucchine e menta",m:"pranzo",t:"fit",kcal:430,min:30,cost:1.80,ing:"Orzo perlato 80 g|0.40|d;Zucchine 2|0.85|v;Menta 5 foglie|0.15|v;Limone 1/2|0.15|v;Olio extravergine 1 cucchiaio|0.15|d;Parmigiano 10 g|0.30|l",steps:"Cuoci l'orzo in acqua salata per 25 minuti.|Salta le zucchine a rondelle con olio finché sono dorate.|Mescola orzo e zucchine con menta tritata, scorza di limone e parmigiano."},
-/* --- CENE (26) --- */
+{n:"Pasta con zucchine e gamberetti",m:"pranzo",t:"normale",kcal:530,min:20,cost:3.25,ing:"Pasta 100 g|0.35|d;Gamberetti 100 g|2.00|p;Zucchina 1|0.45|v;Aglio 1 spicchio|0.05|v;Olio extravergine 1 cucchiaio|0.15|d;Prezzemolo q.b.|0.10|v;Limone 1/2|0.15|v",steps:"Rosola aglio e zucchina a rondelle nell'olio per 5 minuti, poi aggiungi i gamberetti e cuoci altri 3 minuti.|Cuoci la pasta e scolala al dente tenendo un po' di acqua di cottura.|Salta la pasta in padella con il condimento, una spruzzata di limone e il prezzemolo."},
+{n:"Insalata di ceci, pomodori e cipolla rossa",m:"pranzo",t:"fit",kcal:410,min:15,cost:2.20,ing:"Ceci precotti 150 g|0.60|d;Pomodori 2|0.90|v;Cipolla rossa 1/2|0.15|v;Prezzemolo q.b.|0.10|v;Olio extravergine 1 cucchiaio|0.15|d;Limone 1/2|0.15|v;Pane integrale 1 fetta|0.15|b",steps:"Scola e sciacqua i ceci.|Taglia i pomodori a pezzi e la cipolla a fettine sottili e unisci tutto in una ciotola.|Condisci con olio, limone, sale e prezzemolo, lascia riposare 5 minuti e servi con il pane."},
+{n:"Risotto alla zucca",m:"pranzo",t:"normale",kcal:550,min:35,cost:2.35,ing:"Riso Carnaroli 90 g|0.45|d;Zucca 200 g|0.65|v;Cipolla 1/2|0.15|v;Brodo vegetale 500 ml|0.30|d;Parmigiano 20 g|0.55|l;Burro 15 g|0.15|l;Rosmarino 1 rametto|0.10|v",steps:"Rosola cipolla e zucca a cubetti nel burro per 5 minuti.|Aggiungi il riso, tostalo e cuoci 18 minuti aggiungendo brodo caldo poco alla volta, finché la zucca si scioglie.|Manteca con parmigiano e servi con qualche ago di rosmarino."},
+{n:"Bowl di riso e pollo teriyaki",m:"pranzo",t:"fit",kcal:510,min:25,cost:2.65,ing:"Riso basmati 80 g|0.35|d;Petto di pollo 130 g|1.30|c;Salsa di soia 2 cucchiai|0.25|d;Miele 1 cucchiaino|0.15|d;Carota 1|0.20|v;Cetriolo 1/2|0.30|v;Semi di sesamo 1 cucchiaino|0.10|d",steps:"Cuoci il riso basmati e tienilo in caldo.|Rosola il pollo a strisce in padella, poi glassalo con salsa di soia e miele per 2 minuti, finché è lucido.|Servi il pollo sul riso con carota a julienne, cetriolo e semi di sesamo."},
+{n:"Pasta con crema di peperoni",m:"pranzo",t:"normale",kcal:520,min:25,cost:2.45,ing:"Pasta 100 g|0.35|d;Peperoni 2|1.40|v;Aglio 1 spicchio|0.05|v;Ricotta 60 g|0.35|l;Olio extravergine 1 cucchiaio|0.15|d;Basilico 3 foglie|0.15|v",steps:"Arrostisci i peperoni in forno a 200°C per 20 minuti (o saltali in padella coperti finché sono morbidi) e spellali.|Frullali con ricotta, aglio, olio e sale fino a una crema liscia.|Cuoci la pasta, scolala nella crema con poca acqua di cottura e servi con il basilico."},
+{n:"Insalata di orzo, feta e olive",m:"pranzo",t:"fit",kcal:450,min:30,cost:2.45,ing:"Orzo perlato 80 g|0.40|d;Feta 50 g|0.85|l;Olive nere 8|0.30|d;Pomodorini 5|0.40|v;Cetriolo 1/2|0.30|v;Olio extravergine 1 cucchiaio|0.15|d;Origano q.b.|0.05|d",steps:"Cuoci l'orzo in acqua salata per 25 minuti, scolalo e lascialo intiepidire.|Unisci pomodorini, cetriolo a cubetti, olive e feta sbriciolata.|Condisci con olio, origano e sale e servi tiepida o fredda."},
+{n:"Spaghetti alle vongole",m:"pranzo",t:"normale",kcal:540,min:25,cost:3.40,ing:"Spaghetti 100 g|0.35|d;Vongole 250 g|2.20|p;Aglio 2 spicchi|0.10|v;Vino bianco 50 ml|0.30|d;Olio extravergine 2 cucchiai|0.30|d;Prezzemolo q.b.|0.10|v;Peperoncino q.b.|0.05|d",steps:"Lascia le vongole a spurgare in acqua salata per 30 minuti, poi sciacquale bene.|In una padella grande scalda olio, aglio e peperoncino, aggiungi le vongole e sfuma con il vino: cuoci coperto finché si aprono (5 minuti).|Scola gli spaghetti al dente nella padella, salta 1 minuto con l'acqua delle vongole filtrata e completa con prezzemolo."},
+{n:"Wrap con hummus e verdure grigliate",m:"pranzo",t:"fit",kcal:430,min:20,cost:3.05,ing:"Piadina integrale 1|0.55|b;Hummus 70 g|0.80|d;Zucchina 1|0.45|v;Peperone 1/2|0.50|v;Melanzana 1/2|0.45|v;Insalata 30 g|0.30|v",steps:"Griglia zucchina, peperone e melanzana a fette su piastra ben calda, 3 minuti per lato, con sale e un filo d'olio.|Scalda la piadina e spalma l'hummus.|Aggiungi le verdure grigliate e l'insalata, arrotola stretto e servi."},
+/* --- CENE (34) --- */
 {n:"Petto di pollo al limone con broccoli",m:"cena",t:"fit",kcal:420,min:25,cost:2.90,ing:"Petto di pollo 180 g|1.80|c;Broccoli 200 g|0.80|v;Limone 1|0.30|v;Aglio 1 spicchio|0.05|v;Olio extravergine 1 cucchiaio|0.15|d;Pane integrale 1 fetta|0.15|b",steps:"Cuoci i broccoli a vapore o in acqua salata per 6-7 minuti.|Rosola il pollo in padella con olio e aglio 6 minuti per lato, sfuma con il succo di limone.|Servi il pollo a fette sopra i broccoli con scorza di limone grattugiata."},
 {n:"Salmone al forno con patate",m:"cena",t:"normale",kcal:580,min:35,cost:4.40,ing:"Filetto di salmone 150 g|2.90|p;Patate 200 g|0.55|v;Rosmarino 1 rametto|0.10|v;Limone 1/2|0.15|v;Olio extravergine 1 cucchiaio|0.15|d",steps:"Taglia le patate a spicchi, condiscile con olio, sale e rosmarino e cuocile a 200°C per 20 minuti.|Aggiungi il salmone nella stessa teglia con una fetta di limone sopra.|Cuoci altri 12-14 minuti e servi."},
 {n:"Frittata di zucchine",m:"cena",t:"fit",kcal:360,min:20,cost:1.70,ing:"Uova 3|0.75|l;Zucchine 2|0.85|v;Cipolla 1/2|0.15|v;Parmigiano 10 g|0.30|l;Olio extravergine 1 cucchiaio|0.15|d;Insalata 50 g|0.40|v",steps:"Taglia le zucchine a rondelle e rosolale con la cipolla per 8 minuti.|Sbatti le uova con parmigiano, sale e pepe e versa sulle zucchine.|Copri e cuoci a fuoco basso 8 minuti (o gira a metà). Servi con insalata."},
@@ -331,7 +401,15 @@ var R=[
 {n:"Arrosto di tacchino con verdure al forno",m:"cena",t:"normale",kcal:520,min:50,cost:3.50,ing:"Fesa di tacchino 180 g|2.10|c;Patate 150 g|0.40|v;Carote 2|0.35|v;Cipolla 1|0.30|v;Rosmarino 1 rametto|0.10|v;Olio extravergine 1 cucchiaio|0.15|d;Brodo 100 ml|0.10|d",steps:"Lega la fesa con rosmarino, sala e rosolala in padella da tutti i lati.|Mettila in teglia con patate, carote e cipolla a pezzi e il brodo.|Cuoci in forno a 180°C per 35 minuti, affetta e servi con le verdure."},
 {n:"Crema di carote e zenzero con crostini",m:"cena",t:"fit",kcal:320,min:30,cost:1.60,ing:"Carote 300 g|0.70|v;Patata 1|0.30|v;Zenzero fresco 10 g|0.20|v;Cipolla 1/2|0.15|v;Brodo vegetale 400 ml|0.25|d;Olio extravergine 1 cucchiaio|0.15|d;Crostini 25 g|0.30|b;Yogurt bianco 2 cucchiai|0.20|l",steps:"Rosola cipolla, carote e patata a pezzi con lo zenzero grattugiato.|Aggiungi il brodo e cuoci 20 minuti.|Frulla, servi con un cucchiaio di yogurt, crostini e un filo d'olio."},
 {n:"Bruschette miste con insalata",m:"cena",t:"normale",kcal:470,min:15,cost:2.20,ing:"Pane casereccio 3 fette|0.45|b;Pomodoro 1|0.60|v;Mozzarella 60 g|0.60|l;Funghi 80 g|0.60|v;Aglio 1 spicchio|0.05|v;Basilico 3 foglie|0.15|v;Insalata 50 g|0.40|v;Olio extravergine 1 cucchiaio|0.15|d",steps:"Tosta le fette di pane e strofinale con l'aglio.|Condisci una bruschetta con pomodoro e basilico, una con mozzarella fusa in forno 3 minuti, una con funghi saltati.|Servi con un'insalata fresca a lato."},
-{n:"Sformato di verdure e ricotta",m:"cena",t:"fit",kcal:390,min:40,cost:2.10,ing:"Ricotta 150 g|0.85|l;Uova 2|0.50|l;Zucchine 2|0.85|v;Parmigiano 15 g|0.40|l;Noce moscata q.b.|0.05|d;Pangrattato 1 cucchiaio|0.10|d;Insalata 50 g|0.40|v",steps:"Grattugia le zucchine, salale e strizzale bene per togliere l'acqua.|Mescola ricotta, uova, parmigiano, noce moscata e zucchine e versa in una pirofila oliata e spolverata di pangrattato.|Cuoci in forno a 180°C per 28-30 minuti. Servi tiepido con insalata."}
+{n:"Sformato di verdure e ricotta",m:"cena",t:"fit",kcal:390,min:40,cost:2.10,ing:"Ricotta 150 g|0.85|l;Uova 2|0.50|l;Zucchine 2|0.85|v;Parmigiano 15 g|0.40|l;Noce moscata q.b.|0.05|d;Pangrattato 1 cucchiaio|0.10|d;Insalata 50 g|0.40|v",steps:"Grattugia le zucchine, salale e strizzale bene per togliere l'acqua.|Mescola ricotta, uova, parmigiano, noce moscata e zucchine e versa in una pirofila oliata e spolverata di pangrattato.|Cuoci in forno a 180°C per 28-30 minuti. Servi tiepido con insalata."},
+{n:"Pollo alla cacciatora",m:"cena",t:"normale",kcal:540,min:45,cost:3.70,ing:"Cosce di pollo 250 g|1.90|c;Passata di pomodoro 150 g|0.45|d;Peperone 1/2|0.50|v;Cipolla 1/2|0.15|v;Olive nere 6|0.25|d;Olio extravergine 1 cucchiaio|0.15|d;Pane casereccio 2 fette|0.30|b",steps:"Rosola le cosce di pollo nell'olio finché sono dorate da tutti i lati.|Aggiungi cipolla e peperone a strisce e cuoci 5 minuti, poi versa la passata e le olive.|Copri e cuoci a fuoco basso 30 minuti, finché la carne è tenera. Servi con il pane."},
+{n:"Orata al forno con verdure",m:"cena",t:"fit",kcal:420,min:35,cost:4.75,ing:"Filetto di orata 160 g|3.00|p;Zucchina 1|0.45|v;Pomodorini 6|0.50|v;Patate 150 g|0.40|v;Limone 1/2|0.15|v;Olio extravergine 1 cucchiaio|0.15|d;Prezzemolo q.b.|0.10|v",steps:"Taglia le patate a fette sottili e cuocile in forno a 190°C con olio e sale per 15 minuti.|Aggiungi l'orata, la zucchina a rondelle e i pomodorini.|Cuoci altri 15 minuti e servi con limone e prezzemolo."},
+{n:"Frittata di spinaci e ricotta",m:"cena",t:"fit",kcal:370,min:20,cost:2.65,ing:"Uova 3|0.75|l;Spinaci 120 g|0.60|v;Ricotta 80 g|0.45|l;Parmigiano 10 g|0.30|l;Olio extravergine 1 cucchiaio|0.15|d;Insalata 50 g|0.40|v",steps:"Salta gli spinaci in padella con l'olio per 3 minuti, finché appassiscono, e lasciali intiepidire.|Sbatti le uova con ricotta e parmigiano e unisci gli spinaci.|Versa in padella e cuoci coperto a fuoco basso 8 minuti. Servi con insalata."},
+{n:"Pasta e ceci",m:"cena",t:"normale",kcal:520,min:30,cost:1.40,ing:"Pasta corta 70 g|0.25|d;Ceci precotti 150 g|0.60|d;Aglio 1 spicchio|0.05|v;Rosmarino 1 rametto|0.10|v;Passata di pomodoro 80 g|0.25|d;Olio extravergine 1 cucchiaio|0.15|d",steps:"Rosola aglio e rosmarino nell'olio, aggiungi passata e ceci con un po' della loro acqua.|Cuoci 12 minuti e frulla una parte dei ceci per rendere il tutto cremoso.|Aggiungi la pasta direttamente nella pentola con acqua calda e cuoci finché è pronta. Servi con olio a crudo."},
+{n:"Burger di tacchino con patate al forno",m:"cena",t:"fit",kcal:490,min:30,cost:3.65,ing:"Macinato di tacchino 150 g|1.70|c;Pane per hamburger integrale 1|0.55|b;Patate 180 g|0.50|v;Insalata 40 g|0.35|v;Pomodoro 1/2|0.30|v;Yogurt greco 40 g|0.25|l",steps:"Taglia le patate a spicchi, condiscile con olio, sale e paprika e cuocile a 200°C per 25 minuti.|Forma un burger con il macinato di tacchino salato e cuocilo in padella 5 minuti per lato.|Tosta il pane, spalma lo yogurt, componi con insalata e pomodoro e servi con le patate."},
+{n:"Crema di funghi con crostini",m:"cena",t:"fit",kcal:330,min:30,cost:3.10,ing:"Funghi misti 250 g|1.70|v;Patata 1|0.30|v;Cipolla 1/2|0.15|v;Brodo vegetale 400 ml|0.25|d;Olio extravergine 1 cucchiaio|0.15|d;Crostini 25 g|0.30|b;Panna light 2 cucchiai|0.25|l",steps:"Rosola cipolla e funghi nell'olio per 8 minuti, tenendo da parte qualche fungo per la decorazione.|Aggiungi la patata a cubetti e il brodo e cuoci 15 minuti.|Frulla con la panna fino a una crema liscia e servi con crostini e i funghi tenuti da parte."},
+{n:"Pollo arrosto con patate",m:"cena",t:"normale",kcal:600,min:55,cost:3.50,ing:"Pollo a pezzi 300 g|2.40|c;Patate 200 g|0.55|v;Rosmarino q.b.|0.15|v;Aglio 2 spicchi|0.10|v;Limone 1/2|0.15|v;Olio extravergine 1 cucchiaio|0.15|d",steps:"Metti il pollo in una teglia con le patate a pezzi, aglio, rosmarino, olio, sale e pepe e mescola bene.|Cuoci in forno a 190°C per 45 minuti, girando il pollo a metà cottura.|Lascia riposare 5 minuti e servi con una spruzzata di limone."},
+{n:"Seppie con piselli",m:"cena",t:"normale",kcal:430,min:35,cost:4.35,ing:"Seppie 200 g|2.60|p;Piselli 120 g|0.55|v;Passata di pomodoro 100 g|0.30|d;Aglio 1 spicchio|0.05|v;Vino bianco 50 ml|0.30|d;Olio extravergine 1 cucchiaio|0.15|d;Pane casereccio 2 fette|0.30|b;Prezzemolo q.b.|0.10|v",steps:"Rosola l'aglio nell'olio, aggiungi le seppie pulite e tagliate a strisce e sfuma con il vino.|Versa la passata e cuoci coperto a fuoco basso 20 minuti.|Aggiungi i piselli e cuoci altri 8 minuti. Servi con prezzemolo e pane tostato."}
 ];
 
 /* ============ STATO (solo in questa sessione, sul tuo telefono) ============ */
@@ -340,7 +418,7 @@ var DAYS=["Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato","Dome
 var MEALS=["colazione","pranzo","cena"];
 var MEAL_LABEL={colazione:"Colazione",pranzo:"Pranzo",cena:"Cena"};
 var CAT_MARKET={v:0,b:0,l:0,c:1,p:1,d:2};
-var state={mode:"normale",people:1,budget:50,markets:["Iper Tosano"],seed:7,plan:null,shop:{},libMeal:"tutte",libType:"tutte",photos:{}};
+var state={mode:"normale",people:1,budget:50,markets:["Iper Tosano"],seed:7,plan:null,shop:{},libMeal:"tutte",libType:"tutte",photos:{},pantry:[]};
 var $=function(id){return document.getElementById(id)};
 function eur(x){return "€"+x.toFixed(2).replace(".",",")}
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
@@ -348,22 +426,37 @@ function costOf(r){return parseIng(r).reduce(function(a,g){return a+g.price},0)}
 function parseIng(r){return r.ing.split(";").map(function(s){var p=s.split("|");return{name:p[0],price:parseFloat(p[1]),cat:p[2]}})}
 function parseSteps(r){return r.steps.split("|")}
 function rng(seed){var s=seed%2147483647;if(s<=0)s+=2147483646;return function(){s=s*16807%2147483647;return (s-1)/2147483646}}
+/* ============ GUSTI E DISPENSA ============ */
+function normStr(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim()}
+function termsOf(str){return normStr(str).split(",").map(function(x){return x.trim()}).filter(function(x){return x.length>=3})}
+function likeTerms(){return termsOf($("likesInput").value)}
+function dislikeTerms(){return termsOf($("dislikesInput").value)}
+function textOf(r){return normStr(r.n+" "+r.ing)}
+function isDisliked(r){var t=textOf(r);return dislikeTerms().some(function(x){return t.indexOf(x)>-1})}
+function isLiked(r){var t=textOf(r);return likeTerms().some(function(x){return t.indexOf(x)>-1})}
+function inPantry(base){var b=normStr(base);if(b.length<3)return false;return state.pantry.some(function(p){var t=normStr(p);return t.length>=3&&(b.indexOf(t)>-1||t.indexOf(b)>-1)})}
 function pick7(meal,rand){
-  var pool=R.filter(function(r){return r.m===meal&&r.t===state.mode});
-  if(pool.length<7)pool=pool.concat(R.filter(function(r){return r.m===meal&&r.t!==state.mode}));
+  var pool=R.filter(function(r){return r.m===meal&&r.t===state.mode&&!isDisliked(r)});
+  if(pool.length<7)pool=pool.concat(R.filter(function(r){return r.m===meal&&r.t!==state.mode&&!isDisliked(r)}));
+  if(pool.length<7)pool=R.filter(function(r){return r.m===meal});
   pool=pool.slice();
   for(var i=pool.length-1;i>0;i--){var j=Math.floor(rand()*(i+1));var t=pool[i];pool[i]=pool[j];pool[j]=t}
-  var chosen=pool.slice(0,7);
+  var liked=pool.filter(isLiked);
+  var rest=pool.filter(function(r){return !isLiked(r)});
+  var chosen=liked.slice(0,3).concat(rest).slice(0,7);
+  liked.slice(3).forEach(function(r){if(chosen.length<7&&chosen.indexOf(r)===-1)chosen.push(r)});
   var total=chosen.reduce(function(a,r){return a+costOf(r)},0)*state.people;
   if(total>state.budget){
-    var cheap=R.filter(function(r){return r.m===meal}).sort(function(a,b){return costOf(a)-costOf(b)}).slice(0,7);
+    var cheap=R.filter(function(r){return r.m===meal&&!isDisliked(r)}).sort(function(a,b){return costOf(a)-costOf(b)}).slice(0,7);
+    if(cheap.length<7)cheap=R.filter(function(r){return r.m===meal}).sort(function(a,b){return costOf(a)-costOf(b)}).slice(0,7);
     var cheapTotal=cheap.reduce(function(a,r){return a+costOf(r)},0)*state.people;
     if(cheapTotal<total)chosen=cheap;
   }
   return chosen;
 }
 function cheapest7(meal){
-  var pool=R.filter(function(r){return r.m===meal&&r.t===state.mode});
+  var pool=R.filter(function(r){return r.m===meal&&r.t===state.mode&&!isDisliked(r)});
+  if(pool.length<7)pool=R.filter(function(r){return r.m===meal&&!isDisliked(r)});
   if(pool.length<7)pool=R.filter(function(r){return r.m===meal});
   return pool.slice().sort(function(a,b){return costOf(a)-costOf(b)}).slice(0,7);
 }
@@ -475,8 +568,14 @@ function buildShopItems(){
     return it;
   }).sort(function(a,b){return a.base.localeCompare(b.base,"it")});
 }
+function splitItems(){
+  var buy=[],home=[];
+  buildShopItems().forEach(function(it){if(inPantry(it.base))home.push(it);else buy.push(it)});
+  return{buy:buy,home:home};
+}
 function renderShop(){
-  var items=buildShopItems();
+  var split=splitItems();
+  var items=split.buy;
   var groups={};
   items.forEach(function(it){var mk=marketFor(it.cat);if(!groups[mk])groups[mk]=[];groups[mk].push(it)});
   var order=state.markets.filter(function(m){return groups[m]});
@@ -497,6 +596,16 @@ function renderShop(){
     });
     html+="</div>";
   });
+  if(split.home.length){
+    var saved=split.home.reduce(function(a,it){return a+it.price},0);
+    html+='<div class="shop-group"><h3>Già in casa</h3><p class="sub">Non li compri questa settimana · valore circa '+eur(saved)+' tolto dalla lista</p>';
+    split.home.forEach(function(it){
+      html+='<div class="shop-item home-item"><span class="tick done" aria-hidden="true">✓</span>'+
+        '<div class="info"><b>'+esc(it.name)+'</b><span>ce l\'hai già in casa: non serve ricomprarlo</span></div>'+
+        '<div class="price" style="font-weight:800;color:var(--muted);text-decoration:line-through">'+eur(it.price)+'</div></div>';
+    });
+    html+="</div>";
+  }
   html+='<p style="font-weight:800;font-size:1.1rem;margin:14px 0 0">Totale lista: '+eur(totalAll)+' <span style="color:var(--muted);font-size:.85rem">(budget '+eur(state.budget)+')</span></p>';
   $("shopList").innerHTML=html||'<div class="empty">Crea prima il piano: la lista nasce dalle ricette scelte.</div>';
   var tot=items.length;
@@ -504,8 +613,8 @@ function renderShop(){
   $("shopProgressBar").style.width=(tot?Math.round(doneCount/tot*100):0)+"%";
 }
 function shopText(){
-  var items=buildShopItems();var groups={};
-  items.forEach(function(it){var mk=marketFor(it.cat);if(!groups[mk])groups[mk]=[];groups[mk].push(it)});
+  var split=splitItems();var groups={};
+  split.buy.forEach(function(it){var mk=marketFor(it.cat);if(!groups[mk])groups[mk]=[];groups[mk].push(it)});
   var lines=["LISTA DELLA SPESA — settimana ("+state.mode+", "+state.people+(state.people>1?" persone":" persona")+")"];
   state.markets.forEach(function(mk){
     if(!groups[mk])return;
@@ -516,6 +625,10 @@ function shopText(){
       lines.push((st.done?"[x] ":"[ ] ")+it.name+" — "+eur(price));
     });
   });
+  if(split.home.length){
+    lines.push("","== Già in casa (non comprare) ==");
+    split.home.forEach(function(it){lines.push("[in casa] "+it.name)});
+  }
   return lines.join("\n");
 }
 /* ============ LIBRERIA ============ */
@@ -571,6 +684,23 @@ function openRecipe(i){
   });
 }
 /* ============ CONTROLLI ============ */
+var PANTRY_QUICK=["Pasta","Riso","Olio extravergine","Uova","Latte","Farina","Zucchero","Passata di pomodoro","Tonno","Pane"];
+function renderPantry(){
+  $("pantryTags").innerHTML=state.pantry.length?state.pantry.map(function(p,i){
+    return '<span class="tag">'+esc(p)+'<button type="button" data-pantry-del="'+i+'" aria-label="Togli '+esc(p)+' dagli ingredienti che hai in casa">✕</button></span>';
+  }).join(""):'<span style="color:var(--muted);font-size:.9rem">Niente segnato: questa settimana la lista comprende tutto.</span>';
+  $("pantryQuick").innerHTML=PANTRY_QUICK.filter(function(q){
+    return !state.pantry.some(function(p){return normStr(p)===normStr(q)});
+  }).map(function(q){return '<button type="button" data-pantry-add="'+esc(q)+'">+ '+esc(q)+'</button>'}).join("");
+}
+function addPantry(v){
+  v=(v||"").trim().replace(/\s+/g," ");
+  if(!v)return;
+  if(state.pantry.some(function(p){return normStr(p)===normStr(v)}))return;
+  state.pantry.push(v);
+  renderPantry();
+  if(state.plan)renderShop();
+}
 function renderMarkets(){
   $("marketChips").innerHTML=MARKETS.map(function(mk){
     var on=state.markets.indexOf(mk)>-1;
@@ -589,7 +719,8 @@ document.addEventListener("click",function(e){
   if(swap){
     var parts=swap.getAttribute("data-swap").split(":");var meal=parts[0],di=parseInt(parts[1],10);
     var cur=state.plan[meal][di];
-    var pool=R.filter(function(r){return r.m===meal&&planRecipes().indexOf(r)===-1});
+    var pool=R.filter(function(r){return r.m===meal&&planRecipes().indexOf(r)===-1&&!isDisliked(r)});
+    if(!pool.length)pool=R.filter(function(r){return r.m===meal&&r!==cur&&!isDisliked(r)});
     if(!pool.length)pool=R.filter(function(r){return r.m===meal&&r!==cur});
     state.seed+=3;var rand=rng(state.seed*31+di*7+meal.length);
     state.plan[meal][di]=pool[Math.floor(rand()*pool.length)];
@@ -601,6 +732,13 @@ document.addEventListener("click",function(e){
     if(!state.shop[key])state.shop[key]={};
     state.shop[key].done=!state.shop[key].done;renderShop();return;
   }
+  var pdel=e.target.closest("[data-pantry-del]");
+  if(pdel){
+    state.pantry.splice(parseInt(pdel.getAttribute("data-pantry-del"),10),1);
+    renderPantry();if(state.plan)renderShop();return;
+  }
+  var padd=e.target.closest("[data-pantry-add]");
+  if(padd){addPantry(padd.getAttribute("data-pantry-add"));return}
 });
 document.addEventListener("change",function(e){
   var mk=e.target.closest("[data-market]");
@@ -631,6 +769,15 @@ $("peopleGroup").addEventListener("click",function(e){
 $("generateBtn").addEventListener("click",function(){syncBudget(false);generate();$("h-plan").scrollIntoView({behavior:"smooth"})});
 $("shuffleBtn").addEventListener("click",function(){state.seed+=17;generate()});
 $("reminderClose").addEventListener("click",function(){$("reminder").style.display="none"});
+$("pantryAdd").addEventListener("click",function(){addPantry($("pantryInput").value);$("pantryInput").value="";$("pantryInput").focus()});
+$("pantryInput").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();addPantry($("pantryInput").value);$("pantryInput").value=""}});
+$("pantryClear").addEventListener("click",function(){state.pantry=[];renderPantry();if(state.plan)renderShop()});
+$("tasteApply").addEventListener("click",function(){
+  generate();
+  var d=dislikeTerms().length,l=likeTerms().length;
+  $("tasteMsg").textContent="Fatto: piano ricreato"+(d?" senza "+d+(d>1?" cose che non ti piacciono":" cosa che non ti piace"):"")+(l?" e con più spazio per quello che ti piace":"")+".";
+  $("h-plan").scrollIntoView({behavior:"smooth"});
+});
 $("copyBtn").addEventListener("click",function(){
   var txt=shopText();
   function done(){$("copyMsg").textContent="Lista copiata: incollala dove vuoi (WhatsApp, note…)."}
@@ -647,6 +794,7 @@ $("mealSeg").addEventListener("click",function(e){var b=e.target.closest("[data-
 $("typeSeg").addEventListener("click",function(e){var b=e.target.closest("[data-t]");if(!b)return;state.libType=b.getAttribute("data-t");Array.prototype.forEach.call($("typeSeg").children,function(x){x.classList.toggle("on",x===b)});renderLib()});
 $("recipeDialog").addEventListener("click",function(e){if(e.target===$("recipeDialog"))$("recipeDialog").close()});
 renderMarkets();
+renderPantry();
 generate();
 renderLib();
 </script>
