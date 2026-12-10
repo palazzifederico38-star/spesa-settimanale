@@ -135,6 +135,23 @@ section{margin-top:34px}
 .recipe-card .thumb{height:64px;border-radius:12px;display:grid;place-items:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.5rem;color:#fff;margin-bottom:4px}
 .recipe-card b{font-size:1rem;line-height:1.3}
 .recipe-card .meta{font-size:.82rem;color:var(--muted)}
+.offers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.offer-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px}
+.offer-card img{width:100%;height:110px;object-fit:contain;background:#fff;border-radius:12px;border:1px solid var(--line)}
+.offer-card b{line-height:1.3}
+.offer-price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.offer-price .now{font-family:"Bricolage Grotesque",sans-serif;font-size:1.4rem;color:var(--green)}
+.offer-price .was{color:var(--muted);text-decoration:line-through;font-weight:700}
+.disc{background:var(--tomato);color:#fff;font-size:.72rem;font-weight:800;padding:2px 9px;border-radius:999px}
+.src-tag{background:var(--gold-soft);color:var(--gold);font-size:.72rem;font-weight:800;padding:2px 9px;border-radius:999px}
+.offer-meta{font-size:.82rem;color:var(--muted)}
+.offer-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.mini-btn{background:var(--bg);border:1.5px solid var(--line);border-radius:999px;font:inherit;font-size:.82rem;font-weight:800;padding:7px 13px;cursor:pointer;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;min-height:2.25rem}
+.mini-btn.green{background:var(--green);border-color:var(--green);color:#fff}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.form-grid .field input,.form-grid .field select{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.offer-line{font-size:.83rem;color:var(--green);font-weight:800}
+.fam-del{flex:none;background:var(--bg);border:1.5px solid var(--line);width:40px;height:40px;border-radius:50%;cursor:pointer;color:var(--muted);font-size:.95rem}
 dialog{border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);max-width:620px;width:calc(100% - 28px);padding:0;box-shadow:var(--shadow)}
 dialog::backdrop{background:rgba(10,16,9,.55)}
 .modal-body{padding:22px;max-height:82vh;overflow:auto}
@@ -165,7 +182,7 @@ footer{margin-top:40px;color:var(--muted);font-size:.88rem;text-align:center}
   <header class="hero">
     <div>
       <h1>La spesa della settimana, <em>senza pensieri.</em></h1>
-      <p class="lead">Imposta budget, persone e se vuoi mangiare Fit o Normale: ti creo 7 colazioni, 7 pranzi e 7 cene dalle 92 ricette e la lista della spesa divisa per supermercato. Segna cosa hai già in casa e non te lo faccio ricomprare; dimmi cosa ti piace e cosa no e le ricette si adattano. Ognuno fa il suo piano sul suo telefono, senza vedere quello degli altri.</p>
+      <p class="lead">Imposta budget, persone e se vuoi mangiare Fit o Normale: ti creo 7 colazioni, 7 pranzi e 7 cene dalle 92 ricette e la lista della spesa divisa per supermercato. Segna cosa hai già in casa e non te lo faccio ricomprare; dimmi cosa ti piace e cosa no e le ricette si adattano. Le offerte della settimana arrivano da sole dai volantini online e c'è la lista della famiglia, pronta da copiare e mandare a tutti.</p>
       <div class="hero-stats">
         <div class="stat"><b>92</b><span>ricette</span></div>
         <div class="stat"><b>21</b><span>pasti a settimana</span></div>
@@ -279,6 +296,56 @@ footer{margin-top:40px;color:var(--muted);font-size:.88rem;text-align:center}
       <div class="progress" aria-hidden="true"><i id="shopProgressBar"></i></div>
       <p class="hint" id="copyMsg" role="status" style="min-height:1.2em;margin:4px 0 0;color:var(--green);font-weight:700"></p>
       <div id="shopList" style="margin-top:10px"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-offers">
+    <div class="sec-head"><h2 id="h-offers">Offerte della settimana</h2><p>Arrivano da sole dai volantini ufficiali, tramite <a href="https://www.prezzinvista.it" target="_blank" rel="noopener" style="color:var(--green);font-weight:800">Prezzi in Vista</a> (gratis, senza chiave). I piani nuovi le usano volentieri e nella lista della spesa i prodotti in offerta sono segnalati.</p></div>
+    <div class="card" style="margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+        <p style="margin:0;font-weight:800" id="offersStatus" role="status">Carico le offerte dai volantini online…</p>
+        <button type="button" class="btn btn-green" id="offersRefresh">Aggiorna ora</button>
+      </div>
+      <div class="filters" style="margin:14px 0 0">
+        <input type="search" id="offerSearch" placeholder="Cerca un'offerta… es. pasta, pollo, yogurt" aria-label="Cerca un'offerta online" />
+        <button type="button" class="btn btn-ghost" id="offerSearchBtn">Cerca</button>
+      </div>
+      <p class="hint" style="margin:10px 0 0">Offerte dei supermercati vicino a Milano: Esselunga, Lidl, Eurospin, Conad, Carrefour, MD e Coop. Per <strong>Iper Tosano</strong> non c'è un volantino su Prezzi in Vista: le sue offerte le segni a mano qui sotto e valgono come quelle online.</p>
+    </div>
+    <div class="offers-grid" id="offersGrid"></div>
+    <div class="card" style="margin-top:14px">
+      <h3 style="font-size:1.2rem;margin-bottom:6px">Segna un'offerta tu</h3>
+      <p class="sub" style="color:var(--muted);font-size:.88rem;margin:0 0 12px">L'hai vista sul volantino o in negozio? Scrivila qui: entra subito tra le offerte e i piani nuovi la tengono in conto.</p>
+      <div class="form-grid">
+        <div class="field"><label for="offName">Prodotto</label><input type="text" id="offName" placeholder="Es. Pasta Barilla 500 g" /></div>
+        <div class="field"><label for="offStore">Supermercato</label><select id="offStore"></select></div>
+        <div class="field"><label for="offPrice">Prezzo in offerta (€)</label><input type="number" id="offPrice" min="0" step="0.01" placeholder="0,99" inputmode="decimal" /></div>
+        <div class="field"><label for="offWas">Prezzo pieno (€)</label><input type="number" id="offWas" min="0" step="0.01" placeholder="1,49" inputmode="decimal" /></div>
+        <div class="field"><label for="offUntil">Vale fino al</label><input type="date" id="offUntil" /></div>
+      </div>
+      <div class="cta-row"><button type="button" class="btn btn-main" id="offAdd">Aggiungi offerta</button></div>
+      <p class="hint" id="offMsg" role="status" style="color:var(--green);font-weight:700;min-height:1.2em;margin:8px 0 0"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-family">
+    <div class="sec-head"><h2 id="h-family">Lista della famiglia</h2><p>Separata dai piani settimanali: ognuno aggiunge col suo nome e spunta quello che prende, poi con “Copia la lista” la mandi al gruppo WhatsApp di famiglia, così tutti lavorano sulla stessa lista.</p></div>
+    <div class="card">
+      <div class="form-grid" style="margin-bottom:14px">
+        <div class="field"><label for="famName">Il tuo nome</label><input type="text" id="famName" placeholder="Es. Federico" /></div>
+        <div class="field" style="grid-column:span 2"><label for="famItem">Cosa serve?</label><input type="text" id="famItem" placeholder="Es. Latte, detersivo, pane…" /></div>
+        <div class="field"><label for="famQty">Quantità</label><input type="text" id="famQty" placeholder="Es. 2, 1 kg…" /></div>
+        <div class="field"><label for="famStore">Supermercato</label><select id="famStore"></select></div>
+      </div>
+      <div class="cta-row" style="margin-top:0">
+        <button type="button" class="btn btn-main" id="famAdd">Aggiungi alla lista</button>
+        <button type="button" class="btn btn-ghost" id="famCopy">Copia la lista</button>
+        <button type="button" class="btn btn-ghost" id="famClear">Togli i già presi</button>
+      </div>
+      <p class="hint" id="famMsg" role="status" style="color:var(--green);font-weight:700;min-height:1.2em;margin:8px 0 0"></p>
+      <p style="margin:6px 0 0;font-weight:800" id="famProgress">0 di 0 presi</p>
+      <div class="progress" aria-hidden="true"><i id="famBar"></i></div>
+      <div id="famList" style="margin-top:10px"></div>
     </div>
   </section>
 
@@ -418,7 +485,7 @@ var DAYS=["Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato","Dome
 var MEALS=["colazione","pranzo","cena"];
 var MEAL_LABEL={colazione:"Colazione",pranzo:"Pranzo",cena:"Cena"};
 var CAT_MARKET={v:0,b:0,l:0,c:1,p:1,d:2};
-var state={mode:"normale",people:1,budget:50,markets:["Iper Tosano"],seed:7,plan:null,shop:{},libMeal:"tutte",libType:"tutte",photos:{},pantry:[]};
+var state={mode:"normale",people:1,budget:50,markets:["Iper Tosano"],seed:7,plan:null,shop:{},libMeal:"tutte",libType:"tutte",photos:{},pantry:[],offersOnline:[],offersManual:[],offersTotal:0,offersUpdated:"",family:[],familyName:""};
 var $=function(id){return document.getElementById(id)};
 function eur(x){return "€"+x.toFixed(2).replace(".",",")}
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
@@ -435,6 +502,20 @@ function textOf(r){return normStr(r.n+" "+r.ing)}
 function isDisliked(r){var t=textOf(r);return dislikeTerms().some(function(x){return t.indexOf(x)>-1})}
 function isLiked(r){var t=textOf(r);return likeTerms().some(function(x){return t.indexOf(x)>-1})}
 function inPantry(base){var b=normStr(base);if(b.length<3)return false;return state.pantry.some(function(p){var t=normStr(p);return t.length>=3&&(b.indexOf(t)>-1||t.indexOf(b)>-1)})}
+/* ============ OFFERTE (online Prezzi in Vista + segnate a mano) ============ */
+function allOffers(){return state.offersManual.concat(state.offersOnline)}
+function offerMatch(base){
+  var b=normStr(base);if(b.length<3)return null;
+  var words=b.split(" ").filter(function(w){return w.length>=4});
+  var best=null;
+  allOffers().forEach(function(o){
+    var n=normStr(o.name);
+    var hit=n.indexOf(b)>-1||b.indexOf(n)>-1||words.some(function(w){return n.indexOf(w)>-1});
+    if(hit&&(!best||o.price<best.price))best=o;
+  });
+  return best;
+}
+function isOnOffer(r){return parseIng(r).some(function(g){return offerMatch(parseQty(g.name).base)})}
 function pick7(meal,rand){
   var pool=R.filter(function(r){return r.m===meal&&r.t===state.mode&&!isDisliked(r)});
   if(pool.length<7)pool=pool.concat(R.filter(function(r){return r.m===meal&&r.t!==state.mode&&!isDisliked(r)}));
@@ -442,8 +523,10 @@ function pick7(meal,rand){
   pool=pool.slice();
   for(var i=pool.length-1;i>0;i--){var j=Math.floor(rand()*(i+1));var t=pool[i];pool[i]=pool[j];pool[j]=t}
   var liked=pool.filter(isLiked);
-  var rest=pool.filter(function(r){return !isLiked(r)});
-  var chosen=liked.slice(0,3).concat(rest).slice(0,7);
+  var offered=pool.filter(function(r){return !isLiked(r)&&isOnOffer(r)});
+  var rest=pool.filter(function(r){return !isLiked(r)&&!isOnOffer(r)});
+  var chosen=liked.slice(0,3).concat(offered.slice(0,2)).concat(rest).slice(0,7);
+  offered.slice(2).forEach(function(r){if(chosen.length<7&&chosen.indexOf(r)===-1)chosen.push(r)});
   liked.slice(3).forEach(function(r){if(chosen.length<7&&chosen.indexOf(r)===-1)chosen.push(r)});
   var total=chosen.reduce(function(a,r){return a+costOf(r)},0)*state.people;
   if(total>state.budget){
@@ -573,6 +656,13 @@ function splitItems(){
   buildShopItems().forEach(function(it){if(inPantry(it.base))home.push(it);else buy.push(it)});
   return{buy:buy,home:home};
 }
+function effPrice(it){
+  var st=state.shop[it.name.toLowerCase()]||{};
+  if(st.price!=null)return st.price;
+  var off=offerMatch(it.base);
+  if(off&&off.price<it.price)return off.price;
+  return it.price;
+}
 function renderShop(){
   var split=splitItems();
   var items=split.buy;
@@ -581,17 +671,18 @@ function renderShop(){
   var order=state.markets.filter(function(m){return groups[m]});
   var html="",totalAll=0,doneCount=0;
   order.forEach(function(mk){
-    var sub=groups[mk].reduce(function(a,it){return a+(state.shop[it.name.toLowerCase()]&&state.shop[it.name.toLowerCase()].price!=null?state.shop[it.name.toLowerCase()].price:it.price)},0);
+    var sub=groups[mk].reduce(function(a,it){return a+effPrice(it)},0);
     totalAll+=sub;
     html+='<div class="shop-group"><h3>'+esc(mk)+'</h3><p class="sub">'+groups[mk].length+' prodotti · subtotale '+eur(sub)+'</p>';
     groups[mk].forEach(function(it){
       var key=it.name.toLowerCase();
       var st=state.shop[key]||{};
-      var price=st.price!=null?st.price:it.price;
+      var price=effPrice(it);
+      var off=st.price==null?offerMatch(it.base):null;
       if(st.done)doneCount++;
       html+='<div class="shop-item'+(st.done?" done":"")+'">'+
         '<button type="button" class="tick'+(st.done?" done":"")+'" data-tick="'+esc(key)+'" aria-label="Segna come preso: '+esc(it.name)+'">✓</button>'+
-        '<div class="info"><b>'+esc(it.name)+'</b><span>serve per '+it.count+(it.count>1?" ricette":" ricetta")+' · quantità già calcolata per '+state.people+(state.people>1?" persone":" persona")+'</span></div>'+
+        '<div class="info"><b>'+esc(it.name)+'</b><span>serve per '+it.count+(it.count>1?" ricette":" ricetta")+' · quantità già calcolata per '+state.people+(state.people>1?" persone":" persona")+'</span>'+(off?'<span class="offer-line">In offerta a '+eur(off.price)+' da '+esc(off.store)+(off.price<it.price?' · prezzo già scontato nel totale':'')+'</span>':'')+'</div>'+
         '<div class="price"><input type="number" min="0" step="0.05" value="'+price.toFixed(2)+'" data-price="'+esc(key)+'" aria-label="Prezzo di '+esc(it.name)+'" /><span aria-hidden="true">€</span></div></div>';
     });
     html+="</div>";
@@ -621,8 +712,7 @@ function shopText(){
     lines.push("","== "+mk+" ==");
     groups[mk].forEach(function(it){
       var st=state.shop[it.name.toLowerCase()]||{};
-      var price=st.price!=null?st.price:it.price;
-      lines.push((st.done?"[x] ":"[ ] ")+it.name+" — "+eur(price));
+      lines.push((st.done?"[x] ":"[ ] ")+it.name+" — "+eur(effPrice(it)));
     });
   });
   if(split.home.length){
@@ -683,6 +773,91 @@ function openRecipe(i){
     $("dlgMsg").textContent="Fatto: "+r.n+" è nel piano di "+DAYS[dayIdx]+" ("+MEAL_LABEL[r.m].toLowerCase()+") e la lista è aggiornata.";
   });
 }
+/* ============ OFFERTE ONLINE: CARICAMENTO E GRIGLIA ============ */
+var OFFER_STORES="Esselunga,Lidl,Conad,Eurospin,Carrefour,MD,Coop";
+function safeUrl(u){
+  if(!u)return "";
+  try{var p=new URL(u);return p.protocol==="https:"?u:""}catch(e){return ""}
+}
+function escA(s){return String(s||"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
+function fmtDate(iso){
+  if(!iso)return "";
+  var p=iso.split("-");if(p.length!==3)return iso;
+  return p[2]+"/"+p[1];
+}
+function renderOffers(){
+  var list=allOffers();
+  if(!list.length){
+    $("offersGrid").innerHTML='<div class="empty">Nessuna offerta da mostrare. Se sei offline riprova con “Aggiorna ora”, oppure segna un\'offerta a mano qui sotto.</div>';
+    return;
+  }
+  $("offersGrid").innerHTML=list.map(function(o,i){
+    var disc=o.was&&o.was>o.price?Math.round((1-o.price/o.was)*100):(o.disc||0);
+    return '<article class="offer-card">'+
+      (o.img?'<img src="'+escA(o.img)+'" alt="" loading="lazy" onerror="this.style.display=\'none\'" />':'')+
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="badge" style="background:var(--card2);color:var(--ink)">'+esc(o.store)+'</span>'+(disc?'<span class="disc">−'+disc+'%</span>':'')+(o.manual?'<span class="src-tag">Segnata da te</span>':'<span class="src-tag">Dal volantino online</span>')+'</div>'+
+      '<b>'+esc(o.name)+'</b>'+
+      '<div class="offer-price"><span class="now">'+eur(o.price)+'</span>'+(o.was&&o.was>o.price?'<span class="was">'+eur(o.was)+'</span>':'')+'</div>'+
+      '<div class="offer-meta">'+(o.size?esc(o.size)+' · ':'')+(o.until?'vale fino al '+fmtDate(o.until):'')+(o.cond?'<br />'+esc(o.cond):'')+'</div>'+
+      '<div class="offer-actions">'+
+      (o.url?'<a class="mini-btn" href="'+escA(o.url)+'" target="_blank" rel="noopener">Vedi nel volantino</a>':'')+
+      '<button type="button" class="mini-btn green" data-offer-fam="'+i+'">+ Lista famiglia</button>'+
+      (o.manual?'<button type="button" class="mini-btn" data-offer-del="'+i+'">Togli</button>':'')+
+      '</div></article>';
+  }).join("");
+}
+function loadOffers(){
+  var q=($("offerSearch").value||"").trim();
+  $("offersStatus").textContent="Carico le offerte dai volantini online…";
+  var url="https://www.prezzinvista.it/api/v1/offers?city=Milano&stores="+encodeURIComponent(OFFER_STORES)+"&discounted_only=true&limit=48"+(q?"&query="+encodeURIComponent(q):"");
+  fetch(url).then(function(res){
+    if(!res.ok)throw new Error("http "+res.status);
+    return res.json();
+  }).then(function(data){
+    state.offersOnline=(data.offers||[]).map(function(o){
+      return{name:o.name,store:o.store,price:o.price_eur,was:o.previous_price_eur||null,disc:o.discount_percent||0,size:o.size||"",until:o.valid_until||"",cond:o.conditions||"",url:safeUrl(o.url||o.official_flyer_url||""),img:safeUrl(o.image_url||""),manual:false};
+    });
+    state.offersTotal=data.total||state.offersOnline.length;
+    state.offersUpdated=data.updated_at||"";
+    var when=state.offersUpdated?new Date(state.offersUpdated).toLocaleDateString("it-IT",{day:"numeric",month:"long"})+" alle "+new Date(state.offersUpdated).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"}):"";
+    $("offersStatus").textContent=state.offersOnline.length+" offerte caricate dai volantini online ("+state.offersTotal+" in tutto vicino a Milano)"+(when?" · aggiornate il "+when:"")+". Crea un piano nuovo per farle usare dalle ricette.";
+    renderOffers();
+    if(state.plan)renderShop();
+  }).catch(function(){
+    state.offersOnline=[];
+    $("offersStatus").textContent="Non riesco a caricare le offerte online: controlla la connessione e riprova con “Aggiorna ora”. Intanto puoi segnarle a mano qui sotto.";
+    renderOffers();
+  });
+}
+/* ============ LISTA DELLA FAMIGLIA ============ */
+function renderFamily(){
+  var list=state.family;
+  var done=list.filter(function(x){return x.done}).length;
+  $("famProgress").textContent=done+" di "+list.length+" presi";
+  $("famBar").style.width=(list.length?Math.round(done/list.length*100):0)+"%";
+  if(!list.length){
+    $("famList").innerHTML='<div class="empty">La lista della famiglia è vuota: aggiungi la prima cosa che serve.</div>';
+    return;
+  }
+  $("famList").innerHTML=list.map(function(x,i){
+    return '<div class="shop-item'+(x.done?" done":"")+'">'+
+      '<button type="button" class="tick'+(x.done?" done":"")+'" data-fam-tick="'+i+'" aria-label="Segna come preso: '+esc(x.name)+'">✓</button>'+
+      '<div class="info"><b>'+esc(x.name)+(x.qty?' · '+esc(x.qty):'')+'</b><span>'+esc(x.store)+' · aggiunto da '+esc(x.by)+(x.done&&x.takenBy?' · preso da '+esc(x.takenBy):'')+'</span></div>'+
+      '<button type="button" class="fam-del" data-fam-del="'+i+'" aria-label="Togli '+esc(x.name)+' dalla lista della famiglia">✕</button></div>';
+  }).join("");
+}
+function familyText(){
+  var lines=["LISTA DELLA FAMIGLIA"];
+  state.family.forEach(function(x){lines.push((x.done?"[x] ":"[ ] ")+x.name+(x.qty?" · "+x.qty:"")+" ("+x.store+", aggiunto da "+x.by+")")});
+  return lines.join("\n");
+}
+function addFamily(name,qty,store){
+  name=(name||"").trim();if(!name)return;
+  var by=($("famName").value||"").trim()||state.familyName||"qualcuno";
+  state.familyName=by;
+  state.family.unshift({name:name,qty:(qty||"").trim(),store:store||"Iper Tosano",by:by,done:false,takenBy:""});
+  renderFamily();
+}
 /* ============ CONTROLLI ============ */
 var PANTRY_QUICK=["Pasta","Riso","Olio extravergine","Uova","Latte","Farina","Zucchero","Passata di pomodoro","Tonno","Pane"];
 function renderPantry(){
@@ -739,6 +914,26 @@ document.addEventListener("click",function(e){
   }
   var padd=e.target.closest("[data-pantry-add]");
   if(padd){addPantry(padd.getAttribute("data-pantry-add"));return}
+  var ofam=e.target.closest("[data-offer-fam]");
+  if(ofam){
+    var o=allOffers()[parseInt(ofam.getAttribute("data-offer-fam"),10)];
+    if(o){addFamily(o.name+(o.size?" "+o.size:""),"1",o.store);$("famMsg").textContent="“"+o.name+"” è nella lista della famiglia.";$("h-family").scrollIntoView({behavior:"smooth"})}
+    return;
+  }
+  var odel=e.target.closest("[data-offer-del]");
+  if(odel){
+    var idx=parseInt(odel.getAttribute("data-offer-del"),10);
+    if(idx<state.offersManual.length){state.offersManual.splice(idx,1);renderOffers();if(state.plan)renderShop()}
+    return;
+  }
+  var ftick=e.target.closest("[data-fam-tick]");
+  if(ftick){
+    var fi=parseInt(ftick.getAttribute("data-fam-tick"),10);var fx=state.family[fi];
+    if(fx){fx.done=!fx.done;fx.takenBy=fx.done?(($("famName").value||"").trim()||state.familyName||fx.by):"";renderFamily()}
+    return;
+  }
+  var fdel=e.target.closest("[data-fam-del]");
+  if(fdel){state.family.splice(parseInt(fdel.getAttribute("data-fam-del"),10),1);renderFamily();return}
 });
 document.addEventListener("change",function(e){
   var mk=e.target.closest("[data-market]");
@@ -793,10 +988,47 @@ $("searchBox").addEventListener("input",renderLib);
 $("mealSeg").addEventListener("click",function(e){var b=e.target.closest("[data-m]");if(!b)return;state.libMeal=b.getAttribute("data-m");Array.prototype.forEach.call($("mealSeg").children,function(x){x.classList.toggle("on",x===b)});renderLib()});
 $("typeSeg").addEventListener("click",function(e){var b=e.target.closest("[data-t]");if(!b)return;state.libType=b.getAttribute("data-t");Array.prototype.forEach.call($("typeSeg").children,function(x){x.classList.toggle("on",x===b)});renderLib()});
 $("recipeDialog").addEventListener("click",function(e){if(e.target===$("recipeDialog"))$("recipeDialog").close()});
+$("offersRefresh").addEventListener("click",loadOffers);
+$("offerSearchBtn").addEventListener("click",loadOffers);
+$("offerSearch").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();loadOffers()}});
+$("offAdd").addEventListener("click",function(){
+  var name=$("offName").value.trim();
+  var price=parseFloat($("offPrice").value);
+  if(!name||isNaN(price)||price<=0){$("offMsg").textContent="Scrivi almeno prodotto e prezzo in offerta.";return}
+  var was=parseFloat($("offWas").value);
+  state.offersManual.unshift({name:name,store:$("offStore").value,price:price,was:isNaN(was)?null:was,disc:0,size:"",until:$("offUntil").value||"",cond:"",url:"",img:"",manual:true});
+  $("offName").value="";$("offPrice").value="";$("offWas").value="";$("offUntil").value="";
+  $("offMsg").textContent="Offerta aggiunta: i piani nuovi la tengono in conto.";
+  renderOffers();if(state.plan)renderShop();
+});
+$("famAdd").addEventListener("click",function(){
+  if(!($("famName").value||"").trim()){$("famMsg").textContent="Scrivi prima il tuo nome, così la famiglia sa chi ha aggiunto la voce.";$("famName").focus();return}
+  if(!($("famItem").value||"").trim()){$("famMsg").textContent="Scrivi cosa serve.";$("famItem").focus();return}
+  addFamily($("famItem").value,$("famQty").value,$("famStore").value);
+  $("famItem").value="";$("famQty").value="";$("famMsg").textContent="Aggiunto alla lista della famiglia.";$("famItem").focus();
+});
+$("famItem").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$("famAdd").click()}});
+$("famName").addEventListener("change",function(){state.familyName=$("famName").value.trim()});
+$("famCopy").addEventListener("click",function(){
+  if(!state.family.length){$("famMsg").textContent="La lista è vuota: aggiungi prima qualcosa.";return}
+  var txt=familyText();
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){$("famMsg").textContent="Lista copiata: incollala su WhatsApp alla famiglia."},function(){$("famMsg").textContent="Copia non riuscita su questo telefono."})}
+  else{$("famMsg").textContent="Copia non supportata qui."}
+});
+$("famClear").addEventListener("click",function(){
+  state.family=state.family.filter(function(x){return !x.done});
+  renderFamily();$("famMsg").textContent="Ho tolto dalla lista tutto quello già preso.";
+});
+(function(){
+  var opts=MARKETS.map(function(m){return '<option value="'+esc(m)+'">'+esc(m)+'</option>'}).join("");
+  $("offStore").innerHTML=opts;$("famStore").innerHTML=opts;
+})();
 renderMarkets();
 renderPantry();
 generate();
 renderLib();
+renderFamily();
+loadOffers();
 </script>
 </body>
 </html>
